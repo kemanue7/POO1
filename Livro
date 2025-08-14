@@ -1,0 +1,24 @@
+class Livro:
+    def __init__(self, titulo, autor, numero_paginas):
+        #Inicializa os atributos do livro."""
+        self.titulo = titulo
+        self.autor = autor
+        self.numero_paginas = numero_paginas
+        self.pagina_atual = 0  # Inicialmente, a página atual é 0
+
+    def abrir_livro(self):
+        #Define a página atual como 1.
+        self.pagina_atual = 1
+
+    def ler_paginas(self, quantidade):
+        #Avança o número de páginas lidas.
+        if self.pagina_atual + quantidade <= self.numero_paginas:
+            self.pagina_atual += quantidade
+        else:
+            print("Você não pode ler mais páginas do que o total disponível.")
+
+    def exibir_progresso(self):
+       #Mostra quantas páginas foram lidas e quantas faltam.
+        paginas_lidas = self.pagina_atual
+        paginas_faltando = self.numero_paginas - paginas_lidas
+        print(f"Lidas: {paginas_lidas}, Faltando: {paginas_faltando}")
