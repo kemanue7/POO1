@@ -9,26 +9,33 @@ class ContaBancaria:
     
         self.titular = titular
         self.numero_conta = numero_conta
-        self.saldo = 0  # Começa zerado
+        self.__saldo = 0  # Começa zerado
 
     def depositar(self, valor):
     
         #Método que adiciona um valor ao saldo.
         
         if valor > 0:
-            self.saldo += valor
+            self.__saldo += valor
             print(f"Depósito de R${valor:.2f} realizado com sucesso.")
         else:
             print("Valor inválido para depósito.")
 
     def sacar(self, valor):
-        
         #Método que remove um valor do saldo, se houver saldo suficiente.
         
         if valor <= 0:
             print("Valor inválido para saque.")
         elif valor > self.saldo:
             print("Saldo insuficiente.")
+
+    def get_saldo(self):
+        #Metodo que mostra  o saldo atual
+        print(f"seu saldo atual é de: {self.__saldo}")
+
+
                
-minha_conta = ContaBancaria("João Silva", "12345-6")
+minha_conta = ContaBancaria("João Emanuel Coimbra Rodrigres", "12345-6")
 minha_conta.depositar(1000)
+minha_conta.get_saldo()                 
+
